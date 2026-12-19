@@ -1347,3 +1347,15 @@ html[data-callback] #toc-list a { padding-top: 10px; padding-bottom: 10px; font-
 /* Web app URL field: input + Paste button side by side */
 .field-row { display: flex; gap: 8px; align-items: stretch; }
 .field-row input { flex: 1; min-width: 0; }
+
+/* ---------- Callback keypad: reader bottom bar hidden until summoned ----------
+   On the keypad (the Commodore Callback), the reader's bottom bar stays hidden so the
+   page gets the whole screen; the keypad Down key summons it (dpad.js adds .show-foot),
+   and Up or hiding the bars sends it away again. Its actions also live on the keypad keys,
+   so nothing is lost. Touch/desktop builds keep the bar as before. */
+body.keypad.reading:not(.show-foot) .reader-foot {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+body.keypad.reading:not(.show-foot) { --re-foot-h: 0px; }

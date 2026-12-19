@@ -12,6 +12,7 @@ import * as updater from "./updater.js";
 import * as readera from "./readera.js";
 import * as backup from "./backup.js";
 import * as callback from "./callback.js";
+import * as selectshim from "./selectshim.js";
 
 const TAB_KEY = "hm-tab";
 
@@ -106,6 +107,7 @@ async function boot() {
     onKey: (e) => dpad.handle(e),
   });
   callback.init(); // Commodore Callback look + soft-key bar (Sailfish app only)
+  selectshim.init(); // Sailfish: route native <select>s through the keypad-friendly chooser
   dpad.init(reader.api, { openSettings: () => lists.openSettings(), addBooks: () => library.openAddBooks() });
   dpad.setToast(toast);
   applyKeypadMode();

@@ -319,7 +319,7 @@ export const api = {
   prev: () => turn(-1),
   barsVisible: () => !document.body.classList.contains("immersive"),
   showBars: () => document.body.classList.remove("immersive"),
-  hideBars: () => { closeOverlays(); document.body.classList.add("immersive"); },
+  hideBars: () => { closeOverlays(); document.body.classList.remove("show-foot"); document.body.classList.add("immersive"); },
   overlayOpen: () => sheet.isOpen() || finder.isOpen() || marks.selectionOpen() ||
     ["toc-drawer", "aa-panel", "sync-banner"].some((id) => !$(id).classList.contains("hidden")),
   closeOverlays,
