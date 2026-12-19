@@ -5,7 +5,7 @@ name: Sailfish OS
 # Runs on every push to main, on pull requests, by hand, and from release.yml.
 on:
   push:
-    branches: [main]
+    branches: [main, sailfish]
     paths-ignore: ['**.md', 'sync/**', '.github/workflows/release.yml']
   pull_request:
   workflow_dispatch:
