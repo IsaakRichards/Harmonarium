@@ -12,9 +12,9 @@ on:
         description: Tag to release (created on the current commit if it doesn't exist)
         required: true
       platforms:
-        description: Build every platform, or Android only (for an Android-only fix)
+        description: Build every platform, or one platform only (for a targeted fix)
         type: choice
-        options: [all, android]
+        options: [all, android, sailfish]
         default: all
 
 permissions:
@@ -22,18 +22,19 @@ permissions:
 
 jobs:
   linux:
-    if: inputs.platforms != 'android'
+    if: inputs.platforms != 'android' && inputs.platforms != 'sailfish'
     uses: ./.github/workflows/linux.yml
     secrets: inherit
     with:
       version: ${{ inputs.tag || github.ref_name }}
   windows:
-    if: inputs.platforms != 'android'
+    if: inputs.platforms != 'android' && inputs.platforms != 'sailfish'
     uses: ./.github/workflows/windows.yml
     secrets: inherit
     with:
       version: ${{ inputs.tag || github.ref_name }}
   android:
+    if: inputs.platforms != 'sailfish'
     uses: ./.github/workflows/android.yml
     secrets: inherit
     with:
@@ -75,7 +76,7 @@ jobs:
       # An Android-only release becomes the newest one, where the Windows/Linux updater looks for
       # latest.json. Carry over the previous release's, so desktop copies see they're up to date.
       - name: Keep the desktop updater's manifest
-        if: inputs.platforms == 'android'
+        if: inputs.platforms == 'android' || inputs.platforms == 'sailfish'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -90,7 +91,7 @@ jobs:
           name: Harmonarium ${{ inputs.tag || github.ref_name }}
           generate_release_notes: true
           body: |
-            ${{ inputs.platforms == 'android' && '**Android only.** The other platforms are unchanged since the previous release.' || '' }}
+            ${{ inputs.platforms == 'sailfish' && '**Sailfish OS only.** The other platforms are unchanged since the previous release.' || inputs.platforms == 'android' && '**Android only.** The other platforms are unchanged since the previous release.' || '' }}
 
             **Which file do I want?**
             - **Android:** `Harmonarium.apk`
