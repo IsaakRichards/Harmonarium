@@ -334,6 +334,8 @@ export const api = {
     setTheme(next);
     toast(themeName(next));
   },
+  prevChapter: () => view?.renderer?.prevSection?.(),
+  nextChapter: () => view?.renderer?.nextSection?.(),
   bookmark: () => marks.toggleBookmark(),
   find: () => finder.open(),
 };

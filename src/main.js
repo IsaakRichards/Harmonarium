@@ -11,6 +11,7 @@ import * as native from "./native.js";
 import * as updater from "./updater.js";
 import * as readera from "./readera.js";
 import * as backup from "./backup.js";
+import * as callback from "./callback.js";
 
 const TAB_KEY = "hm-tab";
 
@@ -83,7 +84,7 @@ async function openBook(id) {
   if (!ok) { showReader(false); dropReaderEntry(); dpad.restoreFocus(); return; }
   if (dpad.isKeypad() && !legendShown) {
     legendShown = true;
-    toast("4 · 6 turn pages   5 menus   1 contents   3 text   * # size   0 theme");
+    toast("4 · 6 pages   7 · 9 chapters   5 menus   1 contents   3 text   * # size   0 theme");
   }
 }
 
@@ -104,6 +105,7 @@ async function boot() {
     },
     onKey: (e) => dpad.handle(e),
   });
+  callback.init(); // Commodore Callback look + soft-key bar (Sailfish app only)
   dpad.init(reader.api, { openSettings: () => lists.openSettings(), addBooks: () => library.openAddBooks() });
   dpad.setToast(toast);
   applyKeypadMode();

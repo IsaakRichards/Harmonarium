@@ -12,7 +12,9 @@
 // with no pointer) adds T9-style number keys:
 //   2 4 6 8 / 5   same as the arrows / OK
 //   Home          1 Shelf · 3 Lists · 0 Add books (Shelf) · * Search · # Settings
+//   Home          7 · 9 a screen up / down
 //   Reader        1 Contents · 3 Text settings · * smaller text · # larger text · 0 next theme
+//                 7 · 9 previous / next chapter
 // and the phone's own keys (Back, Select, Menu / soft keys) arrive through window.harmonariumKey().
 //
 // The focus ring only shows once a d-pad key is used; touch or the mouse hides it again.
@@ -151,8 +153,9 @@ export function handle(e) {
   if (document.body.classList.contains("reading") && reader && readerKey(k, e, a)) return;
 
   if (k === "back") {
-    // The lists' own Escape handler closes the panel, search results and drags.
-    if (e.key !== "Escape") {
+    // The lists' own Escape handler closes the panel, search results and drags. Keys from the
+    // Sailfish shell (window.harmonariumKey) never reach the document, so pass those on too.
+    if (e.key !== "Escape" || e.synthetic) {
       e.preventDefault();
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     }
@@ -197,7 +200,8 @@ function shortcut(e) {
   if (!/^[0-9*#]$/.test(key)) return;
   const reading = document.body.classList.contains("reading");
   if (reading && reader) {
-    const act = { 1: reader.toggleContents, 3: reader.toggleText, "*": () => reader.textSize(-1), "#": () => reader.textSize(1), 0: reader.cycleTheme }[key];
+    const act = { 1: reader.toggleContents, 3: reader.toggleText, "*": () => reader.textSize(-1), "#": () => reader.textSize(1), 0: reader.cycleTheme,
+      7: reader.prevChapter, 9: reader.nextChapter }[key];
     if (!act) return;
     e.preventDefault(); document.body.classList.add("dpad"); act();
     if (key === "1") later(() => focusIn("#toc-drawer"), 60);
@@ -212,10 +216,22 @@ function shortcut(e) {
     0: () => { if (document.body.dataset.tab === "shelf") hooks.addBooks(); },
     "*": () => { const q = document.body.dataset.tab === "lists" ? $("#q") : $("#lib-search"); q && q.focus(); },
     "#": () => hooks.openSettings(),
+    7: () => screenful(-1),
+    9: () => screenful(1),
   }[key];
   if (!act) return;
   e.preventDefault(); document.body.classList.add("dpad"); act();
   later(ensureFocus, 150);
+}
+
+/** Keypad 7 / 9 at home: scroll a screen up or down and highlight the first thing in view. */
+function screenful(dir) {
+  window.scrollBy({ top: dir * window.innerHeight * 0.8, behavior: "instant" });
+  later(() => {
+    const c = candidates().filter((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; });
+    c.sort((x, y) => { const a = x.getBoundingClientRect(), b = y.getBoundingClientRect(); return (a.top - b.top) || (a.left - b.left); });
+    if (c.length) focusEl(dir > 0 ? c[0] : c[c.length - 1]);
+  }, 30);
 }
 
 // ---------------------------------------------------------------- reader
@@ -231,7 +247,7 @@ function readerKey(k, e, a) {
   if (k === "back") {
     e.preventDefault(); e.stopPropagation();
     if (overlay) { reader.closeOverlays(); focusIn("#reader-bar"); }
-    else if (bars && inChrome) { a.blur(); reader.hideBars(); }
+    else if (bars) { if (inChrome) a.blur(); reader.hideBars(); } // first Back hides the bars
     else reader.close();
     return true;
   }

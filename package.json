@@ -16,7 +16,8 @@
     "android:dev": "tauri android dev",
     "android:build": "tauri android build --apk",
     "build:sailfish": "node scripts/copy-pdfjs.mjs && vite build --outDir sailfish/www --emptyOutDir",
-    "test:reader": "npm run build && node tests/e2e/reader.mjs"
+    "test:reader": "npm run build && node tests/e2e/reader.mjs",
+    "test:callback": "npm run build:sailfish && node tests/e2e/callback.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.0.0",

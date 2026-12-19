@@ -1244,3 +1244,99 @@ html[data-re-reader] .reader-foot { padding-bottom: calc(20px + env(safe-area-in
 /* While the reader's bars are showing, messages rise above the bottom bar instead of covering
    the progress bar. */
 html[data-re-reader] body.reading:not(.immersive) .toast { bottom: calc(var(--re-foot-h, 96px) + 10px); }
+
+/* =====================================================================
+   Commodore Callback 8020 (src/callback.js): <html data-callback>
+   A 640×480 screen held upright and a keypad. One column, larger text, a highlight that's
+   easy to see from arm's length, and the soft-key bar along the bottom.
+   ===================================================================== */
+html[data-callback] { --sk-h: 34px; }
+html[data-callback] body { font-size: 16px; padding-bottom: var(--sk-h); }
+
+/* soft-key bar: left soft key · Select · right soft key */
+#softkeys { display: none; }
+html[data-callback] #softkeys {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; height: var(--sk-h);
+  display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center;
+  background: var(--deep); border-top: 1px solid var(--edge-hi);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html[data-callback] #softkeys button {
+  height: 100%; border: 0; background: none; padding: 0 8px; min-width: 0;
+  font: 700 14px/1 var(--body); color: var(--star); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html[data-callback] #softkeys [data-sk="menu"] { text-align: left; }
+html[data-callback] #softkeys [data-sk="ok"] { color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px; }
+html[data-callback] #softkeys [data-sk="back"] { text-align: right; }
+html[data-callback] body.reading #softkeys { background: var(--r-bg); color: var(--r-fg); border-top-color: color-mix(in srgb, var(--r-fg) 18%, transparent); }
+html[data-callback] body.reading #softkeys button { color: var(--r-fg); }
+html[data-callback] body.reading #softkeys [data-sk="ok"] { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+/* everything that sits on the bottom edge moves up above the soft keys */
+html[data-callback] .toast { bottom: calc(var(--sk-h) + 8px); font-size: 14px; padding: 8px 12px; }
+html[data-callback] .panel, html[data-callback] .re-drawer, html[data-callback] .toc-drawer,
+html[data-callback] .reader { bottom: var(--sk-h); }
+html[data-callback] .panel { width: 100%; border-left: 0; border-radius: 0; padding: 12px 14px 20px; gap: 12px; }
+html[data-callback] .re-fab { display: none !important; }
+html[data-callback] .hint { display: none; }
+
+/* a highlight you can see: a solid outline plus a tinted fill */
+html[data-callback] body.dpad :focus {
+  outline: 3px solid var(--gold); outline-offset: 1px;
+  background-color: rgba(var(--gold-rgb), 0.16); box-shadow: none;
+}
+html[data-callback] body.dpad select:focus, html[data-callback] body.dpad input:focus { background-color: rgba(var(--gold-rgb), 0.12); }
+
+/* header: compact, no room for decoration */
+html[data-callback] .top { padding-top: 4px; padding-bottom: 6px; }
+html[data-callback] .crest, html[data-callback] .brand-text p { display: none; }
+html[data-callback] .tabs button { padding: 8px 16px; font-size: 13px; }
+html[data-callback] .searchbar { gap: 6px; }
+html[data-callback] .searchbar input { font-size: 16px; padding-top: 10px; padding-bottom: 10px; }
+html[data-callback] .searchbar .btn, html[data-callback] .add-btn { padding: 10px 12px; font-size: 14px; white-space: nowrap; }
+html[data-callback] .toolbar { gap: 6px; }
+/* short button labels, so the search fields keep their room */
+html[data-callback] .searchbar label.add-btn, html[data-callback] #searchform .btn { font-size: 0; }
+html[data-callback] .add-btn::after { content: "+ Add"; font-size: 14px; }
+html[data-callback] #searchform .btn::after { content: "Find"; font-size: 14px; }
+html[data-callback] .seg-select { font-size: 15px; }
+
+/* shelf: one book per row, a small cover beside big readable text */
+html[data-callback] .lib-grid { display: flex; flex-direction: column; gap: 0; padding-bottom: 12px; }
+html[data-callback] .lib-card { border-bottom: 1px solid var(--edge); }
+html[data-callback] .lib-open {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-content: center;
+  padding: 8px 44px 8px 6px; min-height: 84px; border-radius: 8px;
+}
+html[data-callback] .cv.lib-cv { grid-column: 1; grid-row: 1 / span 6; align-self: start; width: 48px; height: 72px; aspect-ratio: auto; padding: 3px; margin: 0; border-radius: 4px; }
+html[data-callback] .cv.lib-cv .cv-t { font-size: 7px; line-height: 1.1; }
+html[data-callback] .lib-title, html[data-callback] .lib-author, html[data-callback] .lib-bar,
+html[data-callback] .lib-sub, html[data-callback] .lib-fmt { grid-column: 2; }
+html[data-callback] .lib-title { font-size: 17px; -webkit-line-clamp: 2; }
+html[data-callback] .lib-author { font-size: 14px; }
+html[data-callback] .lib-sub { font-size: 13px; }
+html[data-callback] .lib-bar { height: 4px; }
+html[data-callback] .lib-ahead { top: auto; bottom: 2px; left: 2px; right: 2px; font-size: 8px; padding: 0 2px; text-align: center; }
+html[data-callback] .lib-more { top: 50%; right: 2px; left: auto; transform: translateY(-50%); width: 40px; height: 40px; opacity: 1; }
+html[data-callback] body.dpad .lib-open:focus { outline: 3px solid var(--gold); background-color: rgba(var(--gold-rgb), 0.16); }
+html[data-callback] body.dpad .lib-open:focus .cv { outline: none; box-shadow: none; transform: none; }
+html[data-callback] .lib-empty { padding: 24px 8px; }
+
+/* lists: one list at a time, stacked */
+html[data-callback] .board { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+html[data-callback] .col { border-radius: 12px; padding: 10px 6px 6px; backdrop-filter: none; }
+html[data-callback] .col-h h2 { font-size: 14px; }
+html[data-callback] .bk { padding: 8px 6px; gap: 8px; }
+html[data-callback] .bk-title { font-size: 16px; }
+html[data-callback] .bk-sub { font-size: 13px; }
+html[data-callback] .systems { padding-bottom: 8px; }
+html[data-callback] .notice { padding: 12px; border-radius: 12px; }
+html[data-callback] .notice p { min-width: 0; }
+
+/* reader: bigger buttons in the bars, the footer kept to one short line */
+html[data-callback] .r-btn { width: 44px; height: 44px; }
+html[data-callback] .reader-foot { font-size: 13px; }
+html[data-callback] #foot-chapter { display: none; }
+html[data-callback] .aa-panel { left: 0; right: 0; bottom: 0; max-height: calc(100% - 50px); overflow-y: auto; border-radius: 0; font-size: 15px; }
+html[data-callback] .toc-drawer { width: 100%; max-width: none; }
+html[data-callback] #toc-list a { padding-top: 10px; padding-bottom: 10px; font-size: 16px; }
