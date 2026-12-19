@@ -604,7 +604,7 @@ function renderSettings(p) {
       <li><b>Deploy → New deployment</b>, type <b>Web app</b>, execute as <b>Me</b>, access <b>Anyone</b>. Approve the permissions.</li>
       <li>Paste the Web app URL and your token here, on every device.</li>
     </ol>
-    <div class="field"><label for="s-url">Web app URL</label><input id="s-url" value="${esc(c.url)}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="s-url">Web app URL</label><div class="field-row"><input id="s-url" value="${esc(c.url)}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false"><button class="btn small" id="s-url-paste" type="button">Paste</button></div></div>
     <div class="field"><label for="s-token">Token</label><input id="s-token" type="password" value="${esc(c.token)}" autocomplete="off" spellcheck="false"></div>
     <div class="row start"><button class="btn primary" data-connect>${connected() ? 'Save and sync' : 'Connect'}</button>${connected() ? '<button class="btn" data-disconnect>Disconnect</button>' : ''}</div>
     <p class="status" id="s-status">${connected() ? (lastSync ? 'Last synced ' + esc(new Date(lastSync).toLocaleString()) : 'Connected.') : 'Not connected. Everything is saved on this device only.'}</p>
@@ -661,6 +661,15 @@ $('#panel').addEventListener('click', async e => {
     if (e.target.closest('#s-autobackup-now')) {
       const out = $('#s-autobackup-status'); if (out) out.textContent = 'Backing up…';
       return backup.autoBackup({ force: true }).then(showAutoStatus).catch(err => { if (out) out.textContent = `Couldn't back up: ${err.message}`; });
+    }
+    if (e.target.closest('#s-url-paste')) {
+      const inp = $('#s-url');
+      try {
+        const t = (await navigator.clipboard.readText()).trim();
+        if (t) { inp.value = t; inp.focus(); toast('Pasted'); }
+        else { inp.focus(); toast('Clipboard is empty'); }
+      } catch { inp.focus(); toast('Long-press the field and choose Paste'); }
+      return;
     }
     // Only the mode buttons: <html> carries data-mode too, so a bare [data-mode] matched every click.
     const mb = e.target.closest('.mode-btn[data-mode]');
