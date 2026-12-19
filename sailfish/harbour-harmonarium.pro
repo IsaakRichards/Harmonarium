@@ -1,4 +1,4 @@
-# Harmonarium for Sailfish OS: a Silica window around Sailfish's WebView, running the same
+# Harmonarium for Sailfish OS: a Silica window around a Gecko view (QmlMozView), running the same
 # web interface as the desktop and Android apps (built into ./www by `npm run build:sailfish`).
 
 TARGET = harbour-harmonarium

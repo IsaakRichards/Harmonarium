@@ -122,7 +122,7 @@ The Sailfish build is made first for the Callback's keypad and 3.25" 640×480 sc
 
 ### Install and build
 
-`sailfish/` is a native Sailfish app: a Silica window around Sailfish's own WebView, running the same interface as every other build. A tiny server built into the app serves it on `127.0.0.1`, so storage and syncing behave exactly as in a browser.
+`sailfish/` is a native Sailfish app: a Silica window around a Gecko web view (QmlMozView, so it also runs on the Commodore Callback 8020, which leaves out Sailfish.WebView), running the same interface as every other build. A tiny server built into the app serves it on `127.0.0.1`, so storage and syncing behave exactly as in a browser.
 
 - **Install:** copy the RPM for your phone (`aarch64` on current devices, `armv7hl` on older ones) to the phone, allow untrusted software in Settings, and tap it in the file manager. Or `devel-su pkcon install-local harbour-harmonarium-*.rpm`.
 - **Adding books:** **+ Add books** lists the EPUBs in Documents, Downloads, a `~/Books` folder and memory cards; tap one, or **Add all new**.

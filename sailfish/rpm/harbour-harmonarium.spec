@@ -7,8 +7,11 @@ URL:        https://github.com/IsaakRichards/Harmonarium
 Source0:    %{name}-%{version}.tar.bz2
 
 Requires:   sailfishsilica-qt5 >= 0.10.9
-Requires:   sailfish-components-webview-qt5
-Requires:   sailfish-components-webview-qt5-popups
+# The page is drawn with QmlMozView (Qt5Mozilla), with the Gecko engine set up by
+# Sailfish.WebEngine (in -core). The Sailfish.WebView module itself isn't needed, which matters
+# on the Commodore Callback 8020, whose Sailfish OS leaves it out.
+Requires:   qtmozembed-qt5
+Requires:   sailfish-components-webview-qt5-core
 
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
 BuildRequires:  pkgconfig(Qt5Core)
