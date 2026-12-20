@@ -47,10 +47,10 @@ export function init() {
     e.stopPropagation();
     openFor(sel);
   }, true);
-  // Keyboard activation on a focused select.
+  // Keyboard activation on a focused select (Enter/Space); arrow keys are left for moving focus.
   document.addEventListener("keydown", (e) => {
     const sel = e.target.closest("select");
-    if (sel && (e.key === "Enter" || e.key === " " || e.key === "ArrowDown" || e.key === "ArrowUp")) {
+    if (sel && (e.key === "Enter" || e.key === " ")) {
       e.preventDefault();
       openFor(sel);
     }

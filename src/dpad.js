@@ -144,7 +144,6 @@ export function handle(e) {
 
   // Leave text fields, dropdowns and sliders their normal keys.
   if (typing && (k === "left" || k === "right" || k === "ok" || (k === "back" && e.key === "Backspace"))) return;
-  if (tag === "SELECT" && k === "ok") return;
   if (tag === "INPUT" && a.type === "range" && (k === "left" || k === "right")) return;
   if (e.key === " " && typing) return;
 
@@ -166,7 +165,7 @@ export function handle(e) {
   if (k === "ok") {
     if (!a || a === document.body || !scope().contains(a)) { e.preventDefault(); focusFirst(); return; }
     // Keys that aren't a real Enter (keypad 5, Select, gamepad A) don't press buttons on their own.
-    if (e.synthetic || e.key !== "Enter" && e.key !== " ") { e.preventDefault(); if (tag === "SELECT") a.focus(); else a.click(); later(ensureFocus, 120); return; }
+    if (e.synthetic || e.key !== "Enter" && e.key !== " ") { e.preventDefault(); a.click(); later(ensureFocus, 120); return; }
     // Buttons, links and checkboxes activate natively; labels and custom controls don't.
     if (tag === "LABEL" || a.matches("[tabindex]:not(button):not(a):not(input)")) { e.preventDefault(); a.click(); }
     later(ensureFocus, 120);
@@ -282,6 +281,8 @@ function readerKey(k, e, a) {
 
 /** The layer focus should stay inside: an open panel or drawer, the reader, or home. */
 function scope() {
+  const sheetBox = $("#sheet");
+  if (shown(sheetBox)) return sheetBox; // a chooser/menu sheet is modal: keep focus inside it
   const panel = $("#panel");
   if (shown(panel)) return panel;
   if (shown($("#device-books"))) return $("#device-books");
