@@ -88,6 +88,8 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
+          # Anchor a newly created tag to the commit actually built, not the default branch.
+          target_commitish: ${{ github.sha }}
           name: Harmonarium ${{ inputs.tag || github.ref_name }}
           generate_release_notes: true
           body: |
