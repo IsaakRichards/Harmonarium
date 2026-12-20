@@ -267,8 +267,8 @@ function readerKey(k, e, a) {
   switch (k) {
     case "left": case "pageprev": reader.prev(); break;
     case "right": case "pagenext": reader.next(); break;
-    case "up":
-    case "down": reader.showBars(); focusIn("#reader-bar"); break;
+    case "up": reader.showBars(); focusIn("#reader-bar"); break;
+    case "down": reader.showBars(); focusIn("#reader-foot"); break;
     case "ok":
       if (e.key === " ") reader.next(); // Space still turns the page on a keyboard
       else bars ? reader.hideBars() : reader.showBars();

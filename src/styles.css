@@ -1348,9 +1348,9 @@ html[data-callback] #toc-list a { padding-top: 10px; padding-bottom: 10px; font-
 .field-row { display: flex; gap: 8px; align-items: stretch; }
 .field-row input { flex: 1; min-width: 0; }
 
-/* ---------- Callback keypad: no reader bottom bar ----------
-   On the keypad (the Commodore Callback) the reader's bottom bar is removed entirely so the
-   page gets the whole screen; its actions (chapters, text size, theme) live on the keypad
-   keys. Touch/desktop builds keep the bar as before. */
-body.keypad.reading .reader-foot { display: none; }
-body.keypad.reading { --re-foot-h: 0px; }
+/* ---------- Callback: no soft-key hint bar while reading ----------
+   The soft-key bar (Text · Menu · Close book) that labels the nav keys is hidden while a
+   book is open, and its reserved space reclaimed, so the page fills the screen. The keys
+   still work; the bar stays at home and in the library where the hints help. */
+html[data-callback] body.reading #softkeys { display: none; }
+html[data-callback] body.reading { --sk-h: 0px; }
